@@ -1,0 +1,43 @@
+{
+  "identifier" : "GL0BE11VE1",
+  "nonRenewingSubscriptions" : [
+
+  ],
+  "products" : [
+    {
+      "displayPrice" : "0.99",
+      "familyShareable" : true,
+      "internalID" : "4720015901",
+      "localizations" : [
+        {
+          "description" : "解锁无限收藏夹、睡眠定时停播与 1080×1350 无水印高清明信片，一次买断，终身使用。",
+          "displayName" : "GlobeLive Pro 终身版",
+          "locale" : "zh_CN"
+        },
+        {
+          "description" : "Unlock unlimited favorites, the sleep timer and 1080×1350 HD postcards. Pay once, keep forever.",
+          "displayName" : "GlobeLive Pro Lifetime",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "com.qgg.globelive.pro",
+      "referenceName" : "GlobeLive Pro",
+      "type" : "NonConsumable"
+    }
+  ],
+  "settings" : {
+    "_failTransactionsEnabled" : false,
+    "_locale" : "zh_CN",
+    "_storefront" : "CHN",
+    "_storeKitErrors" : [
+
+    ]
+  },
+  "subscriptionGroups" : [
+
+  ],
+  "version" : {
+    "major" : 3,
+    "minor" : 0
+  }
+}

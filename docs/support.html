@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-title-zh="GlobeLive 技术支持 · Support" data-title-en="GlobeLive Support">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GlobeLive 技术支持 · Support</title>
+<style>
+  :root { --bg:#05070D; --card:#0E1622; --line:rgba(244,236,218,.14); --text:#F4ECDA; --text2:#D6CCB8;
+          --muted:rgba(244,236,218,.52); --accent:#F2B45F; }
+  * { box-sizing:border-box; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC",sans-serif; line-height:1.78;
+         max-width:720px; margin:0 auto; padding:38px 20px 60px; color:var(--text); background:var(--bg); }
+  .topbar { display:flex; align-items:center; gap:10px; margin-bottom:22px; }
+  .logo { width:36px; height:36px; border-radius:10px; overflow:hidden; border:1px solid rgba(125,210,255,.35); }
+  .logo img { width:100%; height:100%; display:block; }
+  .brand { font-size:12px; letter-spacing:.28em; text-transform:uppercase; color:var(--accent); font-weight:800; }
+  .lang { margin-left:auto; border:1px solid var(--line); background:var(--card); color:var(--text);
+          border-radius:999px; padding:5px 12px; font-size:12px; font-weight:700; cursor:pointer; }
+  h1 { font-size:28px; font-weight:800; margin:0 0 4px; }
+  h2 { font-size:17.5px; font-weight:700; margin:26px 0 8px; color:var(--accent); }
+  p, li { font-size:14.5px; color:var(--text2); }
+  .meta { color:var(--muted); font-size:13px; margin-bottom:18px; }
+  details { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:13px 15px; margin-bottom:10px; }
+  summary { font-size:14.5px; font-weight:700; cursor:pointer; color:var(--text); }
+  details p { margin:8px 0 0; font-size:14px; }
+  .box { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; margin:18px 0; }
+  a { color:var(--accent); }
+  footer { margin-top:28px; font-size:13px; color:var(--muted); border-top:1px solid var(--line); padding-top:14px; }
+  @media (prefers-color-scheme: light) {
+    :root { --bg:#EFE9DC; --card:#FFFDF8; --line:rgba(23,33,46,.14); --text:#17212E; --text2:#2B3A4A;
+            --muted:rgba(23,33,46,.58); --accent:#B3522A; }
+  }
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="logo"><img src="icon.png" alt="GlobeLive"></div>
+    <div class="brand">GlobeLive</div>
+    <button class="lang" id="langBtn" type="button">EN</button>
+  </div>
+
+  <h1 data-zh="GlobeLive 技术支持" data-en="GlobeLive Support">GlobeLive 技术支持</h1>
+  <p class="meta" data-zh="3D 地球仪 · 全球公开电台 · 实景 · 版本 1.0.0 · 开发者 xiangqin cao"
+     data-en="3D globe · public radio · live views · Version 1.0.0 · Developer xiangqin cao">3D 地球仪 · 全球公开电台 · 实景 · 版本 1.0.0 · 开发者 xiangqin cao</p>
+
+  <div class="box">
+    <p data-zh="<strong>最快的方式：</strong>写邮件到 <a href='mailto:gegesuiyuan@gmail.com?subject=GlobeLive%20Feedback'>gegesuiyuan@gmail.com</a>，请附上 iPhone 型号、iOS 版本、App 版本（设置页最下方）和一张截图。我通常在 1–2 个工作日内回复。也可以在 𝕏 上找 <a href='https://x.com/Qgg1688'>@Qgg1688</a>。"
+       data-en="<strong>Fastest route:</strong> email <a href='mailto:gegesuiyuan@gmail.com?subject=GlobeLive%20Feedback'>gegesuiyuan@gmail.com</a> with your iPhone model, iOS version, app version (bottom of Settings) and a screenshot. I usually reply within 1–2 business days. You can also reach <a href='https://x.com/Qgg1688'>@Qgg1688</a> on X."><strong>最快的方式：</strong>写邮件到 <a href="mailto:gegesuiyuan@gmail.com?subject=GlobeLive%20Feedback">gegesuiyuan@gmail.com</a>，请附上 iPhone 型号、iOS 版本、App 版本（设置页最下方）和一张截图。我通常在 1–2 个工作日内回复。也可以在 𝕏 上找 <a href="https://x.com/Qgg1688">@Qgg1688</a>。</p>
+  </div>
+
+  <h2 data-zh="常见问题" data-en="FAQ">常见问题</h2>
+
+  <details>
+    <summary data-zh="点播放没声音、一直转圈怎么办？" data-en="No sound or endless spinner when I press play?">点播放没声音、一直转圈怎么办？</summary>
+    <p data-zh="GlobeLive 用原生 AVPlayer 直连每个电台的公开直播流，并已按「播放」音频会话配置，所以打开 iPhone 侧边静音键不影响出声。若仍没有声音：① 确认网络能访问境外公开流（部分网络环境会阻断个别电台）；② 连续 12 秒连不上会自动停止并提示「连不上这家电台，换一座城市试试」，换一家或稍后再试即可；③ 个别电台临时停播属正常，请换一座城市。"
+       data-en="GlobeLive uses native AVPlayer to connect straight to each station's public stream and uses the playback audio session, so the side mute switch does not silence it. If you still hear nothing: (1) check that your network can reach that public stream (some networks block individual stations); (2) after 12 seconds without audio the app stops and suggests trying another city; (3) stations occasionally go off air — just pick another city.">GlobeLive 用原生 AVPlayer 直连每个电台的公开直播流，并已按「播放」音频会话配置，所以打开 iPhone 侧边静音键不影响出声。若仍没有声音：① 确认网络能访问境外公开流（部分网络环境会阻断个别电台）；② 连续 12 秒连不上会自动停止并提示「连不上这家电台，换一座城市试试」，换一家或稍后再试即可；③ 个别电台临时停播属正常，请换一座城市。</p>
+  </details>
+
+  <details>
+    <summary data-zh="怎么找到想听的城市？" data-en="How do I find a city?">怎么找到想听的城市？</summary>
+    <p data-zh="三种方式：① 在地球仪上拖动并直接点城市光点（命中半径 42pt）；② 点下方「探索全球城市」，按亚洲 / 欧洲 / 美洲 / 非洲 / 大洋洲筛选 76 家电台，底部的「全球热播 · Radio Browser」是投票最高的公开电台；③ 点左侧骰子按钮随机漫游。"
+       data-en="Three ways: (1) drag the globe and tap a city dot directly (42 pt hit radius); (2) tap Explore cities to filter all 76 stations by continent, with the Radio Browser most-voted list at the bottom; (3) tap the dice button for a random roam.">三种方式：① 在地球仪上拖动并直接点城市光点（命中半径 42pt）；② 点下方「探索全球城市」，按亚洲 / 欧洲 / 美洲 / 非洲 / 大洋洲筛选 76 家电台，底部的「全球热播 · Radio Browser」是投票最高的公开电台；③ 点左侧骰子按钮随机漫游。</p>
+  </details>
+
+  <details>
+    <summary data-zh="实景里的摄像头画面不刷新或没有画面？" data-en="Why is a camera blank or not refreshing?">实景里的摄像头画面不刷新或没有画面？</summary>
+    <p data-zh="实景画面是各家公开摄像头的实时快照，每 30 秒自动刷新一次，也可以点「刷新」。某一路摄像头可能临时维护、夜间关闭或被你当前的网络拦截，稍后再点刷新即可；若这座城市没有公开摄像头，App 会提示并保留 NASA 卫星实景。卫星图在当天云图没有覆盖时会自动换成 Blue Marble 地形底图。"
+       data-en="Live views are real-time snapshots from public webcams, refreshed every 30 seconds automatically or with the Refresh button. A camera may be under maintenance, offline at night, or blocked by your network — try Refresh later. When a city has no public camera, the app says so and keeps the NASA satellite view, which falls back to the Blue Marble relief map when today's imagery has no coverage.">实景画面是各家公开摄像头的实时快照，每 30 秒自动刷新一次，也可以点「刷新」。某一路摄像头可能临时维护、夜间关闭或被你当前的网络拦截，稍后再点刷新即可；若这座城市没有公开摄像头，App 会提示并保留 NASA 卫星实景。卫星图在当天云图没有覆盖时会自动换成 Blue Marble 地形底图。</p>
+  </details>
+
+  <details>
+    <summary data-zh="免费版和 Pro 的差别？" data-en="What's the difference between Free and Pro?">免费版和 Pro 的差别？</summary>
+    <p data-zh="免费版永久开放：蓝海绿陆的 3D 地球仪、全部 76 家公开电台与全球热播榜、NASA 卫星实景与公开摄像头、随机漫游、日夜切换、中英双语，以及最多 3 个收藏城市和带水印的 720×900 明信片。<br>Pro（$0.99 / 国区 ¥8.00，非消耗型终身买断，支持家人共享）解锁：无限收藏夹、睡眠定时停播（15 / 30 / 60 分钟）与 1080×1350 无水印高清明信片。没有订阅，也不存在续费。"
+       data-en="Free forever: the blue-sea green-land 3D globe, all 76 public stations and the worldwide top list, NASA satellite view and public cameras, random roam, day/night, Chinese/English, up to 3 favorite cities and the watermarked 720×900 postcard.<br>Pro ($0.99 non-consumable lifetime, family sharing) unlocks: unlimited favorites, the sleep timer (15 / 30 / 60 min) and the 1080×1350 watermark-free HD postcard. No subscription, no renewals.">免费版永久开放：蓝海绿陆的 3D 地球仪、全部 76 家公开电台与全球热播榜、NASA 卫星实景与公开摄像头、随机漫游、日夜切换、中英双语，以及最多 3 个收藏城市和带水印的 720×900 明信片。<br>Pro（$0.99 / 国区 ¥8.00，非消耗型终身买断，支持家人共享）解锁：无限收藏夹、睡眠定时停播（15 / 30 / 60 分钟）与 1080×1350 无水印高清明信片。没有订阅，也不存在续费。</p>
+  </details>
+
+  <details>
+    <summary data-zh="怎么恢复购买？" data-en="How do I restore my purchase?">怎么恢复购买？</summary>
+    <p data-zh="在设置页点「GlobeLive Pro」或在付费墙底部点「恢复购买」，用当初购买的同一个 Apple ID 登录即可。一次购买，同一 Apple ID 下的设备都能恢复；开启家人共享后家人也能使用。"
+       data-en="Tap GlobeLive Pro in Settings or Restore purchase at the bottom of the paywall, signed in with the same Apple ID you bought with. One purchase restores on every device with that Apple ID, and family members can use it with Family Sharing.">在设置页点「GlobeLive Pro」或在付费墙底部点「恢复购买」，用当初购买的同一个 Apple ID 登录即可。一次购买，同一 Apple ID 下的设备都能恢复；开启家人共享后家人也能使用。</p>
+  </details>
+
+  <details>
+    <summary data-zh="退款怎么办？" data-en="How do refunds work?">退款怎么办？</summary>
+    <p data-zh="内购由 Apple 处理，退款请到 <a href='https://reportaproblem.apple.com'>reportaproblem.apple.com</a> 提交。退款成功后 Pro 会在下次校验时自动失效。"
+       data-en="Purchases are handled by Apple; request a refund at <a href='https://reportaproblem.apple.com'>reportaproblem.apple.com</a>. Once approved, Pro lapses on the next entitlement check.">内购由 Apple 处理，退款请到 <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a> 提交。退款成功后 Pro 会在下次校验时自动失效。</p>
+  </details>
+
+  <details>
+    <summary data-zh="怎么切换中英文、白天/晚上？" data-en="How do I switch languages or day/night?">怎么切换中英文、白天/晚上？</summary>
+    <p data-zh="中英文跟随系统语言；想单独指定，可到 iOS「设置 → GlobeLive → 语言」选择中文或 English。白天 / 晚上可在顶栏点 ☀️ / 🌙 一键切换，或在设置页选择跟随系统 / 白天 / 晚上。"
+       data-en="The app follows your system language; to pick one just for GlobeLive, go to iOS Settings → GlobeLive → Language. Day/night switches with one tap on ☀️ / 🌙 in the header, or choose System / Day / Night in Settings.">中英文跟随系统语言；想单独指定，可到 iOS「设置 → GlobeLive → 语言」选择中文或 English。白天 / 晚上可在顶栏点 ☀️ / 🌙 一键切换，或在设置页选择跟随系统 / 白天 / 晚上。</p>
+  </details>
+
+  <details>
+    <summary data-zh="为什么没有电视直播？" data-en="Why is there no TV broadcast?">为什么没有电视直播？</summary>
+    <p data-zh="GlobeLive 只收录各电台公开的音频直播流与公开摄像头画面。电视直播涉及广播权与版权授权，不在本 App 范围内。"
+       data-en="GlobeLive includes only public audio streams from radio stations and public webcam images. Television broadcasts involve broadcast and copyright licensing and are out of scope.">GlobeLive 只收录各电台公开的音频直播流与公开摄像头画面。电视直播涉及广播权与版权授权，不在本 App 范围内。</p>
+  </details>
+
+  <h2 data-zh="隐私" data-en="Privacy">隐私</h2>
+  <p data-zh="GlobeLive 没有账号、没有服务器、没有分析 SDK，偏好只存在本机。细节见<a href='privacy-policy.html'>隐私政策</a>。"
+     data-en="GlobeLive has no account, no server and no analytics SDK; preferences stay on-device. Details in the <a href='privacy-policy.html'>privacy policy</a>.">GlobeLive 没有账号、没有服务器、没有分析 SDK，偏好只存在本机。细节见<a href="privacy-policy.html">隐私政策</a>。</p>
+
+  <footer>
+    <span data-zh="© 2026 曹相勤 · " data-en="© 2026 xiangqin cao · ">© 2026 曹相勤 · </span>
+    <a href="index.html" data-zh="返回首页" data-en="Home">返回首页</a> ·
+    <a href="privacy-policy.html" data-zh="隐私政策" data-en="Privacy policy">隐私政策</a>
+  </footer>
+<script>
+(function () {
+  var btn = document.getElementById('langBtn');
+  function apply(lang) {
+    var key = lang === 'zh' ? 'data-zh' : 'data-en';
+    document.querySelectorAll('[data-zh][data-en]').forEach(function (el) {
+      var value = el.getAttribute(key);
+      if (value !== null) el.innerHTML = value;
+    });
+    document.documentElement.setAttribute('lang', lang === 'zh' ? 'zh-CN' : 'en');
+    var zhTitle = document.documentElement.getAttribute('data-title-zh');
+    var enTitle = document.documentElement.getAttribute('data-title-en');
+    if (zhTitle && enTitle) document.title = lang === 'zh' ? zhTitle : enTitle;
+    btn.textContent = lang === 'zh' ? 'EN' : '中文';
+    try { localStorage.setItem('globelive.lang', lang); } catch (e) {}
+  }
+  var saved = null;
+  try { saved = localStorage.getItem('globelive.lang'); } catch (e) {}
+  apply(saved || 'zh');
+  btn.addEventListener('click', function () {
+    apply(document.documentElement.getAttribute('lang') === 'zh-CN' ? 'en' : 'zh');
+  });
+})();
+</script>
+</body>
+</html>
