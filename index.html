@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-title-zh="GlobeLive · 3D 地球仪全球电台与实景" data-title-en="GlobeLive · 3D globe radio & live views">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GlobeLive · 3D 地球仪全球电台与实景</title>
+<meta name="description" content="GlobeLive：转动蓝海绿陆的 3D 地球仪，点亮一座城市，听当地的公开电台，看 NASA 卫星实景与全球公开摄像头。一次买断 $0.99，无订阅、无账号。">
+<style>
+  :root { --bg:#05070D; --bg2:#0B1421; --card:#0E1622; --card2:#141E2D; --line:rgba(244,236,218,.14);
+          --text:#F4ECDA; --text2:#D6CCB8; --muted:rgba(244,236,218,.52); --accent:#F2B45F; --accent2:#FF8F5E;
+          --sea:#1A5288; --land:#3FA46C; --sea-soft:rgba(26,82,136,.22); --good:#8ED6A4; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:0 0 60px; color:var(--text);
+         background:radial-gradient(1100px 620px at 50% 4%, #16304F 0%, var(--bg2) 38%, var(--bg) 72%);
+         font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC",sans-serif;
+         line-height:1.72; -webkit-font-smoothing:antialiased; }
+  .wrap { max-width:760px; margin:0 auto; padding:44px 20px 0; }
+  .topbar { display:flex; align-items:center; gap:12px; margin-bottom:26px; }
+  .logo { width:52px; height:52px; border-radius:14px; overflow:hidden; border:1px solid rgba(125,210,255,.35);
+          box-shadow:0 10px 30px rgba(0,0,0,.45), 0 0 22px rgba(242,180,95,.18); flex:0 0 auto; }
+  .logo img { width:100%; height:100%; display:block; object-fit:cover; }
+  .brand { font-size:12px; letter-spacing:.32em; text-transform:uppercase; color:var(--accent); font-weight:800; }
+  .sub-brand { font-size:12px; color:var(--muted); }
+  .lang { margin-left:auto; border:1px solid var(--line); background:var(--card); color:var(--text);
+          border-radius:999px; padding:6px 13px; font-size:12px; font-weight:700; cursor:pointer; }
+  .badge { display:inline-block; font-size:12px; font-weight:700; color:var(--accent);
+           background:rgba(242,180,95,.12); border:1px solid rgba(242,180,95,.34); border-radius:999px;
+           padding:3px 12px; margin-bottom:16px; }
+  h1 { font-size:46px; line-height:1.08; margin:0 0 10px; letter-spacing:.2px; font-weight:800; }
+  h1 span { color:var(--accent); }
+  .lead { color:var(--text2); font-size:16.5px; margin:0 0 26px; }
+  .tiles { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:26px 0; }
+  .tile { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px 16px; }
+  .tile b { display:block; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:20px; color:var(--text); }
+  .tile span { font-size:12px; color:var(--muted); }
+  h2 { font-size:14px; letter-spacing:.2em; text-transform:uppercase; color:var(--accent); margin:34px 0 12px; font-weight:800; }
+  ul.features { list-style:none; padding:0; margin:0; }
+  ul.features li { position:relative; padding:11px 0 11px 24px; border-bottom:1px solid rgba(244,236,218,.09);
+                   font-size:14.5px; color:var(--text2); }
+  ul.features li:before { content:""; position:absolute; left:4px; top:19px; width:7px; height:7px; border-radius:50%;
+                          background:var(--land); box-shadow:0 0 10px rgba(63,164,108,.8); }
+  ul.features li b { color:var(--text); font-weight:700; }
+  .plans { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:8px 0 6px; }
+  .plan { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px 17px; }
+  .plan.pro { background:linear-gradient(150deg,#3A2B15,#241A0D 55%,#140F08); border-color:rgba(242,180,95,.35); }
+  .plan h3 { margin:0 0 2px; font-size:17px; }
+  .plan .price { font-size:12.5px; color:var(--muted); margin-bottom:10px; }
+  .plan.pro .price { color:rgba(247,238,221,.72); }
+  .plan ul { margin:0; padding-left:18px; font-size:13.5px; }
+  .plan li { margin:5px 0; }
+  .note { font-size:13px; color:var(--muted); border-left:3px solid var(--accent); padding:2px 0 2px 12px; margin:24px 0; }
+  a.card { display:block; text-decoration:none; background:var(--card); border:1px solid var(--line); border-radius:14px;
+           padding:16px 18px; margin-bottom:10px; color:var(--text); transition:border-color .15s ease; }
+  a.card:hover { border-color:rgba(242,180,95,.55); }
+  a.card strong { display:block; font-size:15px; margin-bottom:3px; }
+  a.card span { font-size:13px; color:var(--muted); }
+  footer { margin-top:34px; border-top:1px solid var(--line); padding-top:16px; font-size:12.5px; color:var(--muted); }
+  footer a { color:var(--accent); text-decoration:none; font-weight:600; }
+  @media (max-width:520px) { .plans { grid-template-columns:1fr; } h1 { font-size:38px; } }
+  @media (prefers-color-scheme: light) {
+    :root { --bg:#EFE9DC; --bg2:#DDE6E9; --card:#FFFDF8; --card2:#F5F0E5; --line:rgba(23,33,46,.14);
+            --text:#17212E; --text2:#2B3A4A; --muted:rgba(23,33,46,.58); --accent:#B3522A; --accent2:#C2703C;
+            --sea:#5FB4E8; --land:#58AC5C; --good:#3D8A58; }
+    body { background:radial-gradient(1100px 620px at 50% 4%, #E7F0F2 0%, var(--bg2) 42%, var(--bg) 72%); }
+    .badge { background:rgba(179,82,42,.10); border-color:rgba(179,82,42,.32); }
+    ul.features li { border-bottom-color:rgba(23,33,46,.10); }
+    .plan.pro { background:linear-gradient(150deg,#3A2B15,#241A0D 55%,#140F08); color:#F7EEDD; }
+    .plan.pro .price { color:rgba(247,238,221,.72); }
+    .plan.pro li { color:#F7EEDD; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="logo"><img src="icon.png" alt="GlobeLive"></div>
+    <div>
+      <div class="brand">GlobeLive</div>
+      <div class="sub-brand" data-zh="3D 地球仪 · 全球公开电台 · 实景" data-en="3D globe · public radio · live views">3D 地球仪 · 全球公开电台 · 实景</div>
+    </div>
+    <button class="lang" id="langBtn" type="button">EN</button>
+  </div>
+
+  <span class="badge" data-zh="iOS 17+ · 免账号 · 直连公开源" data-en="iOS 17+ · no account · direct public sources">iOS 17+ · 免账号 · 直连公开源</span>
+
+  <h1>Globe<span>Live</span></h1>
+  <p class="lead" data-zh="转动蓝海绿陆的 3D 地球仪，点亮一座城市，就能听见当地的公开电台，再看一眼 NASA 卫星实景与街头公开摄像头。世界此刻，一把握在手里。"
+     data-en="Turn a blue-sea, green-land 3D globe, light up a city, and hear its public radio station — then peek at NASA satellite imagery and live public street cameras. The world, right now, in your hand.">转动蓝海绿陆的 3D 地球仪，点亮一座城市，就能听见当地的公开电台，再看一眼 NASA 卫星实景与街头公开摄像头。世界此刻，一把握在手里。</p>
+
+  <div class="tiles">
+    <div class="tile"><b>76</b><span data-zh="家公开电台" data-en="public stations">家公开电台</span></div>
+    <div class="tile"><b>67 · 51</b><span data-zh="座城市 · 个国家/地区" data-en="cities · countries">座城市 · 个国家/地区</span></div>
+    <div class="tile"><b>$0.99</b><span data-zh="终身买断 · 无订阅" data-en="lifetime · no subscription">终身买断 · 无订阅</span></div>
+  </div>
+
+  <h2 data-zh="能做什么" data-en="What it does">能做什么</h2>
+  <ul class="features">
+    <li data-zh="<b>3D 地球仪</b>：蓝海绿陆的正交投影球体，正面城市地名自动避让不重叠，拖一拖就转、点一下一座城市就飞过去。"
+        data-en="<b>The 3D globe</b>: an orthographic blue-sea, green-land sphere with front-facing city labels that never overlap. Drag to spin, tap a city and it flies there."><b>3D 地球仪</b>：蓝海绿陆的正交投影球体，正面城市地名自动避让不重叠，拖一拖就转、点一下一座城市就飞过去。</li>
+    <li data-zh="<b>76 家公开电台直连</b>：西雅图 KEXP、巴黎 FIP、东京 Retro-Ko、香港华语 HITS、北京德云社相声、广州 891 音乐台…… 原生 AVPlayer 直连各家公开直播流，锁屏也能接着听。"
+        data-en="<b>76 public stations, direct</b>: KEXP in Seattle, FIP in Paris, Retro-Ko in Tokyo, Cantopop in Hong Kong, crosstalk in Beijing, 891 Music in Guangzhou — played straight from each public stream with native AVPlayer, even on the lock screen."><b>76 家公开电台直连</b>：西雅图 KEXP、巴黎 FIP、东京 Retro-Ko、香港华语 HITS、北京德云社相声、广州 891 音乐台…… 原生 AVPlayer 直连各家公开直播流，锁屏也能接着听。</li>
+    <li data-zh="<b>全球热播榜</b>：接入 Radio Browser 按投票排行的公开电台，14 家热门频道点开即听。"
+        data-en="<b>Most-voted worldwide</b>: the Radio Browser top-voted public stations, 14 popular channels a tap away."><b>全球热播榜</b>：接入 Radio Browser 按投票排行的公开电台，14 家热门频道点开即听。</li>
+    <li data-zh="<b>NASA 卫星实景</b>：每座城市都有一张 NASA GIBS 真彩色卫星图，当天没有覆盖时自动回退到带有地形起伏的底图。"
+        data-en="<b>NASA satellite view</b>: every city gets a NASA GIBS true-colour image, falling back to a shaded-relief base map when today's mosaic has no coverage."><b>NASA 卫星实景</b>：每座城市都有一张 NASA GIBS 真彩色卫星图，当天没有覆盖时自动回退到带有地形起伏的底图。</li>
+    <li data-zh="<b>公开实景摄像头</b>：纽约、伦敦、香港、旧金山、洛杉矶、西雅图、多伦多、赫尔辛基、楚格峰等 16 路公开摄像头实时快照，每 30 秒自动刷新；附近没有内置机位时还会去找新加坡 LTA 等公开数据源。"
+        data-en="<b>Live public cameras</b>: 16 public webcams — New York, London, Hong Kong, San Francisco, Los Angeles, Seattle, Toronto, Helsinki, Zugspitze and more — refreshing every 30 seconds, with nearby public feeds such as Singapore LTA looked up on demand."><b>公开实景摄像头</b>：纽约、伦敦、香港、旧金山、洛杉矶、西雅图、多伦多、赫尔辛基、楚格峰等 16 路公开摄像头实时快照，每 30 秒自动刷新；附近没有内置机位时还会去找新加坡 LTA 等公开数据源。</li>
+    <li data-zh="<b>随机漫游</b>：摇一摇骰子，让地球带你去下一座陌生的城市。"
+        data-en="<b>Roam at random</b>: roll the die and let the globe take you to the next unfamiliar city."><b>随机漫游</b>：摇一摇骰子，让地球带你去下一座陌生的城市。</li>
+    <li data-zh="<b>明信片分享卡</b>：用 ImageRenderer 生成 720×900（免费版，带 @Qgg1688 水印）或 1080×1350（Pro，无水印）的竖版明信片。分享纯属自愿，绝不用来解锁功能。"
+        data-en="<b>Postcard share cards</b>: ImageRenderer draws a 720×900 card (free, with an @Qgg1688 watermark) or 1080×1350 (Pro, no watermark). Sharing is always voluntary and never unlocks anything."><b>明信片分享卡</b>：用 ImageRenderer 生成 720×900（免费版，带 @Qgg1688 水印）或 1080×1350（Pro，无水印）的竖版明信片。分享纯属自愿，绝不用来解锁功能。</li>
+    <li data-zh="<b>白天 / 晚上与中英双语</b>：跟随系统或一键切换白天与夜晚，中英双语界面随系统语言切换。"
+        data-en="<b>Day / night and two languages</b>: follow the system or switch with one tap, in Chinese and English."><b>白天 / 晚上与中英双语</b>：跟随系统或一键切换白天与夜晚，中英双语界面随系统语言切换。</li>
+    <li data-zh="<b>睡眠定时（Pro）</b>：15 / 30 / 60 分钟后自动停止播放，伴着远方的电台安心入睡。"
+        data-en="<b>Sleep timer (Pro)</b>: playback stops itself after 15 / 30 / 60 minutes — fall asleep to a city far away."><b>睡眠定时（Pro）</b>：15 / 30 / 60 分钟后自动停止播放，伴着远方的电台安心入睡。</li>
+  </ul>
+
+  <h2 data-zh="免费版与 Pro" data-en="Free & Pro">免费版与 Pro</h2>
+  <div class="plans">
+    <div class="plan">
+      <h3 data-zh="免费版" data-en="Free">免费版</h3>
+      <div class="price" data-zh="$0（永远）" data-en="$0, forever">$0（永远）</div>
+      <ul>
+        <li data-zh="3D 地球仪与全部 76 家电台" data-en="The 3D globe and all 76 stations">3D 地球仪与全部 76 家电台</li>
+        <li data-zh="全球热播榜、实景与卫星图" data-en="Top-voted list, live cams and satellite">全球热播榜、实景与卫星图</li>
+        <li data-zh="随机漫游、日夜切换、中英双语" data-en="Random roam, day/night, two languages">随机漫游、日夜切换、中英双语</li>
+        <li data-zh="最多收藏 3 个城市" data-en="Up to 3 saved favorite cities">最多收藏 3 个城市</li>
+        <li data-zh="720×900 明信片（带水印）" data-en="720×900 postcard (watermarked)">720×900 明信片（带水印）</li>
+      </ul>
+    </div>
+    <div class="plan pro">
+      <h3 data-zh="GlobeLive Pro" data-en="GlobeLive Pro">GlobeLive Pro</h3>
+      <div class="price" data-zh="$0.99 终身买断 · 一次付费，永久解锁" data-en="$0.99 lifetime · pay once, keep forever">$0.99 终身买断 · 一次付费，永久解锁</div>
+      <ul>
+        <li data-zh="无限收藏夹 —— 把整张世界地图都收下" data-en="Unlimited favorites — keep the whole map">无限收藏夹 —— 把整张世界地图都收下</li>
+        <li data-zh="睡眠定时停播（15 / 30 / 60 分钟）" data-en="Sleep timer (15 / 30 / 60 min)">睡眠定时停播（15 / 30 / 60 分钟）</li>
+        <li data-zh="1080×1350 高清无水印明信片" data-en="1080×1350 HD postcard, no watermark">1080×1350 高清无水印明信片</li>
+        <li data-zh="无订阅、无续费，支持家人共享" data-en="No subscription, family sharing included">无订阅、无续费，支持家人共享</li>
+        <li data-zh="后续版本功能不再收费" data-en="Future features included">后续版本功能不再收费</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="note" data-zh="GlobeLive 只是把 iPhone 直接连到各家公开的电台直播流、NASA GIBS 卫星图与公开摄像头快照。电台与画面版权归各电台和摄像头所有者，App 不转录、不存储、不二次分发，也不提供任何电视直播。"
+       data-en="GlobeLive simply connects your iPhone directly to public radio streams, NASA GIBS imagery and public webcam snapshots. Streams and images belong to their stations and camera owners; the app does not record, store or redistribute them, and does not carry television broadcasts.">GlobeLive 只是把 iPhone 直接连到各家公开的电台直播流、NASA GIBS 卫星图与公开摄像头快照。电台与画面版权归各电台和摄像头所有者，App 不转录、不存储、不二次分发，也不提供任何电视直播。</div>
+
+  <h2 data-zh="数据来自哪里" data-en="Where the data comes from">数据来自哪里</h2>
+  <ul class="features">
+    <li data-zh="电台：76 家公开电台的官方直播流地址（64 家主机，全部为 https 直连），另有 Radio Browser 公开接口的全球热播榜。"
+        data-en="Stations: official public stream URLs for 76 stations (64 hosts, all https direct), plus the Radio Browser public API for the worldwide top-voted list.">电台：76 家公开电台的官方直播流地址（64 家主机，全部为 https 直连），另有 Radio Browser 公开接口的全球热播榜。</li>
+    <li data-zh="卫星：NASA GIBS 公开 WMS 服务（VIIRS 真彩色与 Blue Marble 地形底图）。"
+        data-en="Satellite: the public NASA GIBS WMS service (VIIRS true colour and the Blue Marble relief base map).">卫星：NASA GIBS 公开 WMS 服务（VIIRS 真彩色与 Blue Marble 地形底图）。</li>
+    <li data-zh="摄像头：NYC DOT、foto-webcam.eu、TfL、香港运输署、Caltrans、WSDOT、511ON、Digitraffic、新加坡 LTA 与 Datumfeed 的公开快照。"
+        data-en="Cameras: public snapshots from NYC DOT, foto-webcam.eu, TfL, Hong Kong TD, Caltrans, WSDOT, 511ON, Digitraffic, Singapore LTA and Datumfeed.">摄像头：NYC DOT、foto-webcam.eu、TfL、香港运输署、Caltrans、WSDOT、511ON、Digitraffic、新加坡 LTA 与 Datumfeed 的公开快照。</li>
+    <li data-zh="海岸线：Natural Earth 低精度公开陆地轮廓，已随 App 离线内置。"
+        data-en="Coastlines: Natural Earth public low-resolution land outlines, bundled offline in the app.">海岸线：Natural Earth 低精度公开陆地轮廓，已随 App 离线内置。</li>
+  </ul>
+
+  <a class="card" href="privacy-policy.html">
+    <strong data-zh="隐私政策" data-en="Privacy policy">隐私政策</strong>
+    <span data-zh="GlobeLive 收集（以及完全不收集）哪些数据" data-en="What GlobeLive does — and does not — collect">GlobeLive 收集（以及完全不收集）哪些数据</span>
+  </a>
+  <a class="card" href="support.html">
+    <strong data-zh="技术支持" data-en="Technical support">技术支持</strong>
+    <span data-zh="常见问题、Pro 与恢复购买、联系方式" data-en="FAQ, Pro and restore purchases, contact">常见问题、Pro 与恢复购买、联系方式</span>
+  </a>
+  <a class="card" href="https://x.com/Qgg1688">
+    <strong>𝕏 @Qgg1688</strong>
+    <span data-zh="开发者的 X，更新与新应用都在这里" data-en="The maker on X — updates and new apps">开发者的 X，更新与新应用都在这里</span>
+  </a>
+
+  <footer>
+    <span data-zh="© 2026 曹相勤 · GlobeLive 1.0.0" data-en="© 2026 xiangqin cao · GlobeLive 1.0.0">© 2026 曹相勤 · GlobeLive 1.0.0</span> ·
+    <a href="https://x.com/Qgg1688">@Qgg1688</a> ·
+    <a href="mailto:gegesuiyuan@gmail.com">gegesuiyuan@gmail.com</a>
+  </footer>
+</div>
+<script>
+(function () {
+  var zh = document.documentElement.getAttribute('lang') === 'zh-CN';
+  var btn = document.getElementById('langBtn');
+  function apply(lang) {
+    var key = lang === 'zh' ? 'data-zh' : 'data-en';
+    document.querySelectorAll('[data-zh][data-en]').forEach(function (el) {
+      var value = el.getAttribute(key);
+      if (value !== null) el.innerHTML = value;
+    });
+    document.documentElement.setAttribute('lang', lang === 'zh' ? 'zh-CN' : 'en');
+    var zhTitle = document.documentElement.getAttribute('data-title-zh');
+    var enTitle = document.documentElement.getAttribute('data-title-en');
+    if (zhTitle && enTitle) document.title = lang === 'zh' ? zhTitle : enTitle;
+    btn.textContent = lang === 'zh' ? 'EN' : '中文';
+    try { localStorage.setItem('globelive.lang', lang); } catch (e) {}
+  }
+  var saved = null;
+  try { saved = localStorage.getItem('globelive.lang'); } catch (e) {}
+  apply(saved || 'zh');
+  btn.addEventListener('click', function () {
+    apply(document.documentElement.getAttribute('lang') === 'zh-CN' ? 'en' : 'zh');
+  });
+})();
+</script>
+</body>
+</html>
